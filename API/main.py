@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 import os
 from schema import *
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import RedirectResponse
 load_dotenv()
 
 url = os.getenv("SUPABASE_URL")
@@ -24,13 +25,13 @@ def register(payload: registerRequest):
     except Exception as e:
         raise HTTPException(status_code=404,detail=str(e))
 
-@app.post("/s")
-def get_url(payload:urlResponse):
+@app.get("/{url}")
+def get_url(url:str):
     try:
-        url = payload.url.split("_")
+        url = url.split("_")
         url_key = url[-1]
         response = supabase.table("URL_keys").select("*").eq("key",url_key).execute()
         dest_url = response.data[0]["destination"]
-        return urlResponse(url = dest_url)
+        return RedirectResponse(url = dest_url,status_code=307)
     except Exception as e:
         raise HTTPException(status_code=404,detail=str(e))
