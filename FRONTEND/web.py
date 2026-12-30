@@ -4,9 +4,9 @@ import requests
 import streamlit as st
 from urllib.parse import urlparse
 
-API_URL = "http://localhost:8000/"
+API_URL = "https://very-sus-url.vercel.app"
 
-st.title("susURL")
+st.title("very-sus-URL")
 
 with st.form("url_shortener_form"):
     destination_url = st.text_input("Destination URL", placeholder="https://example.com")
@@ -33,7 +33,7 @@ if submitted:
                 data = response.json()
                 new_url = data.get("url")
                 st.success("Your custom URL is ready!")
-                st.code(new_url, language="text")
+                st.code("very-sus-url.vercel.app/"+new_url, language="text")
             else:
                 st.error(f"Error {response.status_code}: {response.text}")
 

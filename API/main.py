@@ -17,10 +17,9 @@ app = FastAPI(
 @app.post("/register")
 def register(payload: registerRequest):
     try:
-        response = supabase.table("URL_keys").select("*").order("key", desc=True).limit(1).execute()
-        url_key = int(response.data[0]["key"])+4
-        custom_name = payload.custom_name.replace(" ","_")+"_"+str(url_key)
-        response = supabase.table("URL_keys").insert({"key":url_key,"destination":payload.source_url}).execute()
+        response = supabase.table("URL_keys").insert({"destination":payload.source_url}).execute()
+        url_key = response.data[0]["key"]
+        custom_name = payload.custom_name.replace(" ","_")+ "_"+str(url_key)
         return urlResponse(url = custom_name)
     except Exception as e:
         raise HTTPException(status_code=404,detail=str(e))
