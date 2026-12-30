@@ -36,3 +36,12 @@ if submitted:
 
         except requests.exceptions.ConnectionError:
             st.error("Could not connect to the FastAPI server.")
+st.markdown(
+    """
+    <div style="text-align: center; color: grey; font-size: 12px; margin-top: 50px;">
+        made with ♥ by h3kelr
+        github.com/h3kler0707
+    </div>
+    """,
+    unsafe_allow_html=True
+)
