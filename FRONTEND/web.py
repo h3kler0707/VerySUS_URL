@@ -39,7 +39,7 @@ if submitted:
 st.markdown(
     """
     <div style="text-align: center; color: grey; font-size: 12px; margin-top: 50px;">
-        made with ♥ by h3kelr
+        made with ♥ by h3kler
         github.com/h3kler0707
     </div>
     """,
