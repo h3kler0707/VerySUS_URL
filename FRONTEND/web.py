@@ -1,8 +1,5 @@
-import io
-import json
 import requests
 import streamlit as st
-from urllib.parse import urlparse
 
 API_URL = "https://very-sus-url.vercel.app"
 
